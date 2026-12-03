@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GLA - 03 Reporte de Veni Vidi Lex — Noviembre 2026</title>
+
+<meta name="description" content="Reporte mensual de funcionamiento, estabilidad y seguridad del sistema de Veni Vidi Lex correspondiente a Noviembre 2026." />
+<meta name="theme-color" content="#001f3f" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#001f3f; --navy-2:#0a2f55; --navy-3:#00152b;
+    --gold:#c6a15b; --gold-dark:#b8934e; --gold-soft:rgba(198,161,91,.14);
+    --blue:#3e6d9c; --soft:#e3f6f5;
+    --bg:#f4f6f9; --surface:#fff; --surface-2:#fafbfc;
+    --border:#e5e9ef; --text:#14233a; --muted:#5d6d82;
+    --ok:#1e7e34; --ok-bg:#e7f4ea; --info:#1c5f8a; --info-bg:#e8f2fa;
+    --warn:#a15c00; --warn-bg:#fff4e5; --bad:#b3261e; --bad-bg:#fdecea;
+    --font-d:"Playfair Display",Georgia,serif; --font-b:"Inter",system-ui,-apple-system,sans-serif;
+    --sh:0 12px 34px rgba(0,31,63,.08); --sh-sm:0 6px 18px rgba(0,31,63,.06);
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden;max-width:100%}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-b);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  img,video,svg{max-width:100%;height:auto}
+  h1,h2,h3,h4{font-family:var(--font-d);line-height:1.16;color:var(--navy);overflow-wrap:break-word}
+  a{color:var(--blue);text-decoration:none}
+  p{margin-bottom:.85rem}
+  strong{color:var(--navy)}
+  section{scroll-margin-top:84px}
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .topbar .inner{max-width:1180px;margin:0 auto;padding:.7rem clamp(16px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .topbar .id{display:flex;align-items:center;gap:.65rem;min-width:0}
+  .topbar .mk{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:var(--navy);color:#fff;font-family:var(--font-d);font-weight:800;font-size:.95rem;flex:0 0 auto}
+  .topbar .mk.logo{background:#fff;border:1px solid var(--border);padding:4px}
+  .topbar .mk.logo img{width:100%;height:100%;object-fit:contain;border-radius:7px}
+  .topbar .id b{display:block;font-size:.9rem;color:var(--navy);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .id span{font-size:.72rem;color:var(--muted)}
+  .topbar .actions{display:flex;gap:.5rem;flex:0 0 auto}
+  .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .9rem;border-radius:10px;font-size:.82rem;font-weight:600;border:1px solid var(--border);background:#fff;color:var(--navy);cursor:pointer;transition:.18s}
+  .btn:hover{border-color:var(--gold);color:var(--gold-dark)}
+  .btn.solid{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn.solid:hover{background:var(--navy-2);color:#fff;border-color:var(--navy-2)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));z-index:80;transition:width .1s linear}
+  .cover{position:relative;background:linear-gradient(155deg,var(--navy) 0%,var(--navy-2) 58%,var(--navy-3) 100%);color:#fff;padding:clamp(46px,9vw,90px) 0 clamp(40px,7vw,72px);overflow:hidden}
+  .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 14%,var(--gold-soft),transparent 44%),radial-gradient(circle at 90% 84%,rgba(95,176,201,.25),transparent 46%);pointer-events:none}
+  .cover::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 92%);pointer-events:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,44px);position:relative}
+  .cover-top{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;margin-bottom:clamp(26px,6vw,50px)}
+  .logo-mark{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:15px;background:var(--gold);color:#241a06;font-family:var(--font-d);font-weight:800;font-size:1.35rem;box-shadow:0 10px 26px rgba(0,0,0,.30)}
+  .logo-box{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:#fff;padding:8px;box-shadow:0 10px 26px rgba(0,0,0,.30);flex:0 0 auto}
+  .logo-box img{width:100%;height:100%;object-fit:contain}
+  .cover-top .firm b{display:block;font-size:1.05rem;letter-spacing:.3px}
+  .cover-top .firm span{color:rgba(255,255,255,.62);font-size:.82rem}
+  .tag{margin-left:auto;border:1px solid rgba(255,255,255,.28);color:var(--gold);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:.4rem .75rem;border-radius:999px;white-space:nowrap}
+  .kicker{display:inline-block;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1rem}
+  .cover h1{color:#fff;font-size:clamp(2rem,6vw,3.7rem);font-weight:800;max-width:17ch}
+  .cover h1 em{font-style:normal;color:var(--gold)}
+  .cover .sub{color:rgba(255,255,255,.82);font-size:clamp(1rem,2.3vw,1.18rem);max-width:62ch;margin-top:1rem}
+  .cover-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:1rem;margin-top:clamp(26px,6vw,48px);border-top:1px solid rgba(255,255,255,.15);padding-top:1.5rem}
+  .cover-meta div span{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.25rem}
+  .cover-meta div b{font-size:.98rem;color:#fff;font-weight:600}
+  .layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:clamp(20px,4vw,50px);max-width:1180px;margin:0 auto;padding:clamp(26px,5vw,52px) clamp(16px,4vw,44px)}
+  main{min-width:0}
+  .sec{padding:clamp(26px,4.6vw,50px) 0;border-top:1px solid var(--border)}
+  .sec:first-child{border-top:none;padding-top:0}
+  .sec-head{display:flex;align-items:baseline;gap:.9rem;margin-bottom:1.3rem}
+  .sec-head .num{font-family:var(--font-d);font-size:clamp(1.5rem,3.6vw,2.2rem);font-weight:800;color:var(--gold);line-height:1;flex:0 0 auto}
+  .sec-head h2{font-size:clamp(1.35rem,3.4vw,2rem);font-weight:700}
+  .lead{font-size:1.05rem;color:var(--muted);max-width:72ch}
+  .toc{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+  .toc-title{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.85rem;font-weight:600}
+  .toc-menu{display:none;width:100%;background:none;border:none;font-family:var(--font-b);font-size:.92rem;color:var(--navy);font-weight:600;align-items:center;gap:.65rem;cursor:pointer;padding:0}
+  .toc-menu .chev{margin-left:auto;transition:transform .2s;color:var(--gold)}
+  .toc.open .toc-menu .chev{transform:rotate(180deg)}
+  .toc ol{list-style:none;counter-reset:toc}
+  .toc li{counter-increment:toc}
+  .toc a{display:flex;gap:.55rem;align-items:baseline;padding:.44rem .6rem;border-radius:9px;color:var(--muted);font-size:.89rem;border-left:3px solid transparent;transition:.18s}
+  .toc a::before{content:counter(toc,decimal-leading-zero);font-family:var(--font-d);font-weight:700;color:var(--gold);font-size:.78rem;min-width:1.7em}
+  .toc a:hover{background:rgba(0,31,63,.05);color:var(--navy)}
+  .toc a.active{background:rgba(0,31,63,.06);color:var(--navy);border-left-color:var(--gold);font-weight:600}
+  .toc-toggle{display:none}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(228px,100%),1fr))}
+  .grid-2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.3rem;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold),var(--gold-dark))}
+  .kpi .ic{width:34px;height:34px;border-radius:10px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;color:var(--gold-dark);margin-bottom:.7rem}
+  .kpi .val{font-family:var(--font-d);font-size:clamp(1.9rem,4.6vw,2.5rem);font-weight:800;color:var(--navy);line-height:1}
+  .kpi .lbl{font-size:.85rem;color:var(--muted);margin-top:.4rem;font-weight:500}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.35rem;box-shadow:var(--sh-sm)}
+  .card h4{font-size:1.02rem;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+  .card h4 svg{color:var(--gold-dark);flex:0 0 auto}
+  .card p{font-size:.9rem;color:var(--muted);margin-bottom:.4rem}
+  .card ul{list-style:none;margin-top:.35rem}
+  .card li{font-size:.88rem;color:var(--muted);padding:.3rem 0 .3rem 1.4rem;position:relative}
+  .card li::before{content:"";position:absolute;left:.15rem;top:.72rem;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .table-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--sh-sm)}
+  table{width:100%;border-collapse:collapse;min-width:520px}
+  th,td{text-align:left;padding:.78rem 1rem;font-size:.89rem;border-bottom:1px solid var(--border)}
+  th{background:var(--navy);color:#fff;font-weight:600;font-size:.76rem;letter-spacing:.05em;text-transform:uppercase}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:var(--surface-2)}
+  td code{background:var(--soft);color:var(--navy);padding:.1rem .42rem;border-radius:6px;font-size:.84em;white-space:nowrap}
+  .badge{display:inline-flex;align-items:center;gap:.4rem;padding:.24rem .65rem;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
+  .badge.ok{background:var(--ok-bg);color:var(--ok)}
+  .badge.info{background:var(--info-bg);color:var(--info)}
+  .badge.warn{background:var(--warn-bg);color:var(--warn)}
+  .badge.bad{background:var(--bad-bg);color:var(--bad)}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;flex:0 0 auto}
+  .statuslist{display:flex;flex-direction:column;gap:.55rem}
+  .statuslist .row{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:.85rem 1.1rem;box-shadow:var(--sh-sm)}
+  .statuslist .row .t{min-width:0}
+  .statuslist .row b{font-size:.94rem;font-weight:600;color:var(--text);display:block}
+  .statuslist .row small{display:block;color:var(--muted);font-size:.79rem;font-weight:400}
+  .bars{display:flex;flex-direction:column;gap:.75rem}
+  .bar b{font-size:.86rem;color:var(--text);font-weight:600;display:flex;justify-content:space-between}
+  .bar b span{color:var(--gold-dark);font-family:var(--font-d)}
+  .bar .track{height:9px;border-radius:6px;background:#eef2f6;margin-top:.35rem;overflow:hidden}
+  .bar .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--navy-2),var(--blue))}
+  .timeline{position:relative;padding-left:1.7rem;margin-top:.5rem}
+  .timeline::before{content:"";position:absolute;left:.42rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(180deg,var(--gold),var(--blue))}
+  .tl{position:relative;padding:0 0 1.4rem .65rem}
+  .tl:last-child{padding-bottom:0}
+  .tl::before{content:"";position:absolute;left:-1.62rem;top:.4rem;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--gold)}
+  .tl .when{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600}
+  .tl h4{font-size:1rem;margin:.15rem 0 .35rem}
+  .tl p{font-size:.89rem;color:var(--muted);margin:0}
+  .highlight{background:linear-gradient(140deg,var(--navy),var(--navy-2));color:#fff;border-radius:var(--r);padding:clamp(1.4rem,4vw,2.1rem);box-shadow:var(--sh);position:relative;overflow:hidden}
+  .highlight::before{content:"";position:absolute;right:-46px;top:-46px;width:190px;height:190px;border-radius:50%;background:var(--gold-soft)}
+  .highlight h3{color:#fff;font-size:clamp(1.12rem,2.8vw,1.45rem);margin-bottom:.55rem;position:relative}
+  .highlight p{color:rgba(255,255,255,.86);margin:0;position:relative;font-size:.97rem}
+  .highlight .accent{color:var(--gold);font-weight:700}
+  .check{list-style:none;display:grid;gap:.5rem}
+  .check li{position:relative;padding:.55rem .8rem .55rem 2.4rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;font-size:.9rem;color:var(--text);box-shadow:var(--sh-sm)}
+  .check li::before{content:"";position:absolute;left:.85rem;top:.72rem;width:17px;height:17px;border-radius:6px;background:var(--ok-bg);border:1.5px solid var(--ok)}
+  .check li::after{content:"";position:absolute;left:1.12rem;top:.95rem;width:4px;height:8px;border:solid var(--ok);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .steps{counter-reset:st;display:grid;gap:12px}
+  .step{display:flex;gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.15rem;box-shadow:var(--sh-sm)}
+  .step .n{counter-increment:st;flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--gold);color:#241a06;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font-d)}
+  .step .n::before{content:counter(st,decimal-leading-zero)}
+  .step b{display:block;font-size:.95rem;color:var(--navy)}
+  .step p{font-size:.87rem;color:var(--muted);margin:0}
+  .footer{background:var(--navy);color:#fff;padding:clamp(38px,7vw,68px) 0 28px;margin-top:20px}
+  .footer .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2rem}
+  .footer h3{color:#fff;font-size:1.3rem;margin-bottom:.5rem}
+  .footer p,.footer a{color:rgba(255,255,255,.78);font-size:.9rem}
+  .footer .block b{color:#fff;display:block;font-size:.92rem;margin-bottom:.3rem}
+  .footer .sig{border-top:1px solid rgba(255,255,255,.15);margin-top:2rem;padding-top:1.3rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:rgba(255,255,255,.6)}
+  .note{font-size:.8rem;color:var(--muted);margin-top:1rem}
+  .to-top{position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 10px 24px rgba(0,31,63,.3);opacity:0;pointer-events:none;transition:opacity .25s}
+  .to-top.show{opacity:1;pointer-events:auto}
+  @media (max-width:920px){
+    .layout{display:block}
+    .toc{position:static;max-height:none;margin-bottom:1.5rem;border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--sh-sm);overflow:hidden}
+    .toc-title{display:none}
+    .toc-menu{display:flex;padding:1rem 1.2rem}
+    .toc ol{display:none;padding:.4rem .6rem 1rem}
+    .toc.open ol{display:block}
+    .topbar .id b{font-size:.82rem}
+  }
+  @media (max-width:520px){ .topbar .id span{display:none} .tag{display:none} }
+  @media print{
+    .topbar,.toc,.to-top,.progress,.btn{display:none!important}
+    .layout{display:block;max-width:none;padding:0}
+    body{background:#fff}
+    .sec{page-break-inside:avoid}
+    .cover{page-break-after:always}
+    .kpi,.card,.table-scroll,.step,.highlight,.statuslist .row,.check li{box-shadow:none}
+    .footer{background:#fff;color:var(--navy)}
+    .footer p,.footer a{color:#333}
+    .footer h3{color:var(--navy)}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="inner">
+    <div class="id">
+      <span class="mk">VVL</span>
+      <div>
+        <b>Veni Vidi Lex — Reporte mensual</b>
+        <span>Noviembre 2026 · No. 03</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn solid" onclick="window.print()">Descargar PDF</button>
+    </div>
+  </div>
+</div>
+
+<header class="cover" id="portada">
+  <div class="wrap">
+    <div class="cover-top">
+      <span class="logo-mark">VVL</span>
+      <div class="firm">
+        <b>Veni Vidi Lex</b>
+        <span>VVL Corporativo Jurídico</span>
+      </div>
+      <span class="tag">Confidencial</span>
+    </div>
+    <span class="kicker">Reporte mensual de funcionamiento</span>
+    <h1>Identidad renovada, equipo actualizado y <em>operación estable</em></h1>
+    <p class="sub">Resumen del funcionamiento, la seguridad y las actualizaciones de su sistema digital durante noviembre de 2026: nueva imagen, un integrante nuevo en el equipo y todo operando con normalidad.</p>
+    <div class="cover-meta"><div><span>Cliente</span><b>Veni Vidi Lex</b></div><div><span>Periodo</span><b>Noviembre 2026</b></div><div><span>Reporte</span><b>No. 03</b></div><div><span>Preparado por</span><b>GLA — GrowLink Agency</b></div></div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Índice del reporte">
+    <h3 class="toc-title">Índice del reporte</h3>
+    <button class="toc-menu" id="tocToggle" aria-controls="tocList" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span>Menú del reporte</span>
+      <span class="chev">▾</span>
+    </button>
+    <ol id="tocList"><li><a href="#resumen">Resumen ejecutivo</a></li><li><a href="#ficha">Ficha del proyecto</a></li><li><a href="#estado">Estado y disponibilidad</a></li><li><a href="#actividad">Actividad del mes</a></li><li><a href="#web">Sitio web público</a></li><li><a href="#panel">Panel del despacho</a></li><li><a href="#integraciones">Correo y agenda</a></li><li><a href="#seguridad">Dominio y seguridad</a></li><li><a href="#datos">Datos y respaldos</a></li><li><a href="#hallazgos">Hallazgos y recomendaciones</a></li><li><a href="#proximos">Próximos pasos</a></li><li><a href="#cierre">Cierre y contacto</a></li></ol>
+  </nav>
+  <main><section class="sec" id="resumen"><div class="sec-head"><span class="num">01</span><h2>Resumen ejecutivo</h2></div><p class="lead">El sistema de Veni Vidi Lex cerró noviembre operando de forma estable y segura. Durante el mes se renovó la identidad visual del sitio y del panel (logo y favicon), se actualizó el equipo con el alta de un nuevo integrante y la baja de la cuenta anterior, y se actualizaron las firmas de correo de todo el equipo. No se registraron interrupciones y el correo con Zoho se mantiene activo y verificado.</p>
+      <div class="grid" style="margin:1.6rem 0"><div class="kpi"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="val">100%</div><div class="lbl">Disponibilidad del mes</div></div><div class="kpi"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div><div class="val">6</div><div class="lbl">Buzones de correo activos</div></div><div class="kpi"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg></div><div class="val">6</div><div class="lbl">Usuarios con acceso al panel</div></div><div class="kpi"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div><div class="val">Nueva</div><div class="lbl">Imagen: logo y favicon en todo el sistema</div></div></div>
+      <div class="highlight" style="margin-bottom:1.4rem"><h3>En una frase</h3><p>Su página web y su panel funcionan de manera continua y segura, ahora con una <span class="accent">imagen renovada</span>; el equipo quedó actualizado con un nuevo integrante y sus firmas al día, y el <span class="accent">correo con Zoho</span> opera con normalidad.</p></div>
+      <div class="statuslist"><div class="row"><div class="t"><b>Sitio web público</b><small>Landing, servicios, equipo y agenda en línea</small></div><span class="badge ok"><span class="dot"></span>Óptimo</span></div><div class="row"><div class="t"><b>Panel del despacho</b><small>Clientes, agenda, tareas, usuarios y documentos</small></div><span class="badge ok"><span class="dot"></span>Óptimo</span></div><div class="row"><div class="t"><b>Correo y agenda Zoho</b><small>Buzones del equipo y sincronización de citas y tareas</small></div><span class="badge ok"><span class="dot"></span>Óptimo</span></div><div class="row"><div class="t"><b>Dominio y certificado de seguridad</b><small>HTTPS activo, redirección forzada y renovación automática</small></div><span class="badge ok"><span class="dot"></span>Óptimo</span></div><div class="row"><div class="t"><b>Seguridad del sitio y del correo</b><small>Cabeceras reforzadas y verificación de accesos</small></div><span class="badge ok"><span class="dot"></span>Óptimo</span></div><div class="row"><div class="t"><b>Equipo y accesos</b><small>Nuevo integrante activo y cuenta anterior dada de baja</small></div><span class="badge ok"><span class="dot"></span>Al día</span></div></div></section><section class="sec" id="ficha"><div class="sec-head"><span class="num">02</span><h2>Ficha del proyecto</h2></div><p class="lead">Datos generales del sistema que administramos para el despacho.</p>
+      <div style="margin-top:1.2rem"><div class="table-scroll"><table><tbody><tr><th style="width:34%">Cliente</th><td>Veni Vidi Lex — VVL Corporativo Jurídico</td></tr><tr><th style="width:34%">Proyecto</th><td>Página web institucional + Panel de gestión del despacho</td></tr><tr><th style="width:34%">Dirección web</th><td>vvljuridico.com · versión segura https y www</td></tr><tr><th style="width:34%">Correo del equipo</th><td>Zoho Mail — buzones @vvljuridico.com</td></tr><tr><th style="width:34%">Agenda</th><td>Zoho Calendar — sincronización de citas y tareas</td></tr><tr><th style="width:34%">Dominio y protección</th><td>Gestión en Cloudflare (certificado de seguridad activo)</td></tr><tr><th style="width:34%">Infraestructura</th><td>Cloudflare — red global, base de datos integrada y respaldos</td></tr><tr><th style="width:34%">Tecnología</th><td>Sitio web moderno, adaptado a celular, tablet y computadora</td></tr><tr><th style="width:34%">Última actualización</th><td>30 de noviembre de 2026</td></tr><tr><th style="width:34%">Estado general</th><td>Activo y estable</td></tr></tbody></table></div></div></section><section class="sec" id="estado"><div class="sec-head"><span class="num">03</span><h2>Estado y disponibilidad</h2></div><p class="lead">Realizamos verificaciones de acceso, tiempos de respuesta y protección de los componentes principales. Todos respondieron correctamente.</p>
+      <div style="margin-top:1.2rem"><div class="table-scroll"><table><thead><tr><th>Componente</th><th>Resultado</th><th>Tiempo de respuesta</th><th>Estado</th></tr></thead><tbody><tr><td>Página principal</td><td>Responde correctamente</td><td>≈ 0.9 s</td><td><span class="badge ok"><span class="dot"></span>Disponible</span></td></tr><tr><td>Panel del despacho</td><td>Acceso protegido con usuario y contraseña</td><td>≈ 1.4 s</td><td><span class="badge ok"><span class="dot"></span>Disponible</span></td></tr><tr><td>Certificado de seguridad (HTTPS)</td><td>Vigente y renovación automática</td><td>—</td><td><span class="badge ok"><span class="dot"></span>Válido</span></td></tr><tr><td>Archivos internos</td><td>No accesibles públicamente</td><td>—</td><td><span class="badge ok"><span class="dot"></span>Protegido</span></td></tr><tr><td>Correo del equipo (Zoho)</td><td>Buzones activos y dominio verificado</td><td>—</td><td><span class="badge ok"><span class="dot"></span>Operando</span></td></tr></tbody></table></div></div>
+      <p class="note">Durante noviembre no se registraron interrupciones. El sitio y el panel respondieron de forma continua, y los cambios de imagen y de equipo se publicaron sin afectar la operación.</p></section><section class="sec" id="actividad"><div class="sec-head"><span class="num">04</span><h2>Actividad del mes</h2></div><p class="lead">Esto es todo lo que se trabajó y quedó publicado durante noviembre, ordenado por semanas.</p>
+      <div class="timeline" style="margin-top:1.4rem"><div class="tl"><span class="when">Semanas 1 y 2 · 1 al 22 de noviembre</span><h4>Operación estable</h4><p>No se requirieron cambios programados. El sitio, el panel, el correo y la agenda se mantuvieron operando con normalidad durante estos días.</p></div><div class="tl"><span class="when">26 de noviembre</span><h4>Nueva identidad visual: logo y favicon</h4><p>Se actualizó el logotipo, el emblema y el favicon en todo el sistema: sitio público, panel de administración y pantalla de acceso. Se renovó la imagen del despacho conservando su carácter corporativo y profesional.</p></div><div class="tl"><span class="when">27 de noviembre</span><h4>Equipo actualizado: alta de nuevo integrante</h4><p>Se dio de alta al <b>Lic. Eduardo Rico Medina</b> con su buzón <b>eduardo.rico@vvljuridico.com</b> y su acceso al panel. En paralelo, se suspendió la cuenta de la <b>Lic. Cecilia Fabiola López Aguilera</b> y se eliminó su buzón de correo, tal como se solicitó.</p></div><div class="tl"><span class="when">27 de noviembre</span><h4>Firmas de correo actualizadas</h4><p>Se actualizaron las firmas de correo de todos los integrantes activos para reflejar la nueva imagen y los datos vigentes del despacho.</p></div><div class="tl"><span class="when">30 de noviembre</span><h4>Cierre y verificación</h4><p>Se verificó la correcta conexión del correo Zoho, la agenda y el funcionamiento general del sistema antes del cierre del periodo.</p></div></div></section><section class="sec" id="web"><div class="sec-head"><span class="num">05</span><h2>Sitio web público</h2></div><p class="lead">La página de su despacho se encuentra completa, activa, con su nueva imagen y adaptada a todo tipo de dispositivo.</p>
+      <div class="grid" style="margin-top:1.2rem"><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg>Secciones activas</h4><ul><li>Inicio y presentación del despacho</li><li>Áreas de práctica</li><li>Servicios (incluye Compliance)</li><li>Equipo Legal</li><li>Nuestra Historia (galería)</li><li>Valores y casos</li><li>Contacto con dos sedes en mapa</li><li>Agenda de citas en línea</li></ul></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>Experiencia del visitante</h4><ul><li>Diseño adaptado a celular, tablet y computadora</li><li>Botones de WhatsApp e Instagram siempre accesibles</li><li>Reserva de cita sin necesidad de llamar</li><li>Carga rápida de las secciones principales</li><li>Aplicación instalable en el teléfono</li></ul></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Resultado</h4><p>El sitio se mantiene en línea y sin fallas. Este mes renovó su imagen con el nuevo logo y favicon, reforzando la presencia profesional del despacho frente a clientes nuevos.</p></div></div>
+      <p class="note">Nota: la sección de Testimonios se encuentra desactivada temporalmente a solicitud del despacho; puede reactivarse cuando lo indiquen.</p></section><section class="sec" id="panel"><div class="sec-head"><span class="num">06</span><h2>Panel del despacho</h2></div><p class="lead">Es la herramienta privada de trabajo del equipo, protegida con usuario y contraseña personal para cada abogado.</p>
+      <div class="grid" style="margin-top:1.2rem"><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Organización del trabajo</h4><ul><li>Tablero principal con resumen</li><li>Agenda de citas y diligencias</li><li>Tareas del equipo y su cumplimiento</li><li>Recordatorios ligados al calendario</li></ul></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/></svg>Clientes y servicios</h4><ul><li>Fichas de clientes con búsqueda y filtros</li><li>Asuntos pendientes por cliente</li><li>Áreas de práctica y catálogo de servicios</li><li>Exportación de información</li></ul></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Documentos</h4><ul><li>Generación de contratos en PDF</li><li>Propuestas de servicios desde la ficha</li><li>Plantilla de contrato editable</li></ul></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Control y seguridad</h4><ul><li>Usuarios con roles (administrador y abogados)</li><li>Alta de nuevo integrante y firmas al día</li><li>Historial de toda la actividad</li><li>Configuración personal de cada cuenta</li></ul></div></div>
+      <p class="note">Panel operando correctamente. El nuevo integrante ya cuenta con su acceso y su correo, y la cuenta anterior quedó dada de baja según lo solicitado.</p></section><section class="sec" id="integraciones"><div class="sec-head"><span class="num">07</span><h2>Correo y agenda</h2></div><p class="lead">Se dejó funcionando el correo profesional del despacho con un buzón para cada abogado y la agenda conectada con el calendario. Este mes se actualizó el equipo y las firmas.</p>
+      <div style="margin:1.2rem 0"><div class="table-scroll"><table><thead><tr><th>Integrante</th><th>Buzón de correo</th><th>Estado</th></tr></thead><tbody><tr><td>Lic. Jonathan Jafet Pallares Hernández</td><td>jonathan.pallares@vvljuridico.com</td><td><span class="badge ok"><span class="dot"></span>Activo</span></td></tr><tr><td>Lic. Joel Cervantes Rodríguez</td><td>joel.cervantes@vvljuridico.com</td><td><span class="badge ok"><span class="dot"></span>Activo</span></td></tr><tr><td>Lic. Priscila López Arce</td><td>priscila.lopez@vvljuridico.com</td><td><span class="badge ok"><span class="dot"></span>Activo</span></td></tr><tr><td>Lic. Martha Beatriz Lizárraga Ruiz</td><td>martha.lizarraga@vvljuridico.com</td><td><span class="badge ok"><span class="dot"></span>Activo</span></td></tr><tr><td>Lic. Eduardo Rico Medina</td><td>eduardo.rico@vvljuridico.com</td><td><span class="badge ok"><span class="dot"></span>Activo · Nuevo</span></td></tr></tbody></table></div></div>
+      <div class="grid"><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Capacidad</h4><p>Cada buzón cuenta con espacio amplio para operar con holgura. El uso actual es bajo, por lo que hay lugar disponible.</p></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Conexión con el sistema</h4><p>El correo se conecta al panel con contraseña de aplicación o mediante acceso seguro de Zoho. Los datos de conexión se guardan cifrados.</p></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda sincronizada</h4><p>Las citas y tareas del sistema se envían automáticamente a Zoho Calendar, con recordatorios y borrado sincronizado al editar o cancelar.</p></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Protección anti-suplantación</h4><p>El dominio cuenta con las protecciones SPF, DKIM y DMARC, que evitan que terceros envíen correos haciéndose pasar por el despacho.</p></div></div>
+      <p class="note">Correo activo y agenda sincronizada. El dominio mantiene SPF, DKIM y DMARC activos, y se verificó que todos los buzones operan con normalidad.</p></section><section class="sec" id="seguridad"><div class="sec-head"><span class="num">08</span><h2>Dominio y seguridad</h2></div><p class="lead">El dominio vvljuridico.com está activo y protegido. Mantuvimos las cabeceras de seguridad y verificamos que la información interna no sea accesible.</p>
+      <div class="grid" style="margin:1.3rem 0"><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Certificado de seguridad</h4><p>HTTPS activo. El candado del sitio es válido, emitido por una autoridad reconocida y con renovación automática.</p></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Conexión segura forzada</h4><p>Toda visita se redirige automáticamente a la versión segura del sitio. Se mantiene HSTS activo, que obliga al navegador a conectarse siempre por HTTPS.</p></div><div class="card"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg>Protección del sitio</h4><p>Se mantienen cabeceras de seguridad (tipo de contenido, marco, referencia y permisos) y se verificó que la información interna no es accesible públicamente.</p></div></div>
+      <div class="highlight"><h3>Seguridad verificada este periodo</h3><p>Confirmamos que siguen activos los refuerzos preventivos: conexión segura forzada, HSTS, cabeceras de seguridad y correo en modo estricto (DMARC). Con esto, el sitio y el correo se mantienen protegidos y en verde.</p></div>
+      <ul class="check" style="margin-top:1.3rem"><li>Certificado HTTPS válido con renovación automática</li><li>Redirección automática de HTTP a HTTPS (forzada)</li><li>HSTS activo (siempre conexión segura)</li><li>Cabeceras de seguridad del sitio activas</li><li>Correo protegido con SPF, DKIM y DMARC</li><li>Archivos internos no accesibles públicamente</li><li>Acceso al panel con usuario y contraseña por persona</li><li>Historial de actividad y control de roles</li><li>Respaldos automáticos semanales activos</li></ul></section><section class="sec" id="datos"><div class="sec-head"><span class="num">09</span><h2>Datos y respaldos</h2></div><p class="lead">La información del despacho se mantiene íntegra y respaldada. El equipo quedó actualizado sin afectar los registros existentes.</p>
+      <div class="grid-2" style="margin-top:1.2rem">
+        <div class="card"><h4>Contenido registrado</h4><div class="bars"><div class="bar"><b>Usuarios del sistema <span>6</span></b><div class="track"><div class="fill" style="width:50%"></div></div></div><div class="bar"><b>Buzones de correo <span>6</span></b><div class="track"><div class="fill" style="width:50%"></div></div></div><div class="bar"><b>Áreas de práctica <span>12</span></b><div class="track"><div class="fill" style="width:100%"></div></div></div><div class="bar"><b>Servicios en el catálogo <span>11</span></b><div class="track"><div class="fill" style="width:92%"></div></div></div><div class="bar"><b>Integrantes del equipo legal <span>5</span></b><div class="track"><div class="fill" style="width:42%"></div></div></div></div></div>
+        <div class="card"><h4>Continuidad de la información</h4><ul><li>Respaldo automático semanal programado y verificado.</li><li>Base de datos integrada en la infraestructura de Cloudflare.</li><li>Respaldo manual disponible cuando el despacho lo solicite.</li><li>Sin pérdida de información durante el periodo.</li><li>Altas y bajas de usuarios sin afectar los registros.</li></ul><p style="margin-top:.7rem"><span class="badge ok"><span class="dot"></span>Información íntegra y respaldada</span></p></div>
+      </div></section><section class="sec" id="hallazgos"><div class="sec-head"><span class="num">10</span><h2>Hallazgos y recomendaciones</h2></div><p class="lead">Todas las áreas evaluadas quedaron en verde. El mes se centró en renovar la imagen y actualizar el equipo, sin incidentes.</p>
+      <div class="statuslist"><div class="row"><div class="t"><b>Sitio, panel y agenda</b><small>Sin hallazgos. Operación estable durante el mes.</small></div><span class="badge ok"><span class="dot"></span>Verde</span></div><div class="row"><div class="t"><b>Correo y calendario Zoho</b><small>Buzones activos, dominio verificado y firmas al día.</small></div><span class="badge ok"><span class="dot"></span>Verde</span></div><div class="row"><div class="t"><b>Dominio y certificado</b><small>HTTPS vigente, redirección forzada y renovación automática.</small></div><span class="badge ok"><span class="dot"></span>Verde</span></div><div class="row"><div class="t"><b>Seguridad del sitio y del correo</b><small>Cabeceras activas y archivos internos bloqueados.</small></div><span class="badge ok"><span class="dot"></span>Verde</span></div><div class="row"><div class="t"><b>Equipo y accesos</b><small>Nuevo integrante activo y cuenta anterior dada de baja.</small></div><span class="badge ok"><span class="dot"></span>Verde</span></div><div class="row"><div class="t"><b>Respaldos automáticos</b><small>Programación semanal activa y verificada.</small></div><span class="badge ok"><span class="dot"></span>Verde</span></div></div>
+      <div class="grid" style="margin-top:1.4rem">
+        <div class="card"><h4>Fortalezas del mes</h4><ul><li>Nueva identidad visual coherente en todo el sistema</li><li>Equipo actualizado con un nuevo integrante y firmas al día</li><li>Correo y agenda Zoho operando correctamente</li><li>Sin interrupciones durante el mes</li><li>Seguridad del sitio y del correo en verde</li></ul></div>
+        <div class="card"><h4>Oportunidades de mejora</h4><ul><li>Aprovechar la agenda sincronizada con Zoho</li><li>Comenzar a usar el módulo de expedientes</li><li>Medir el impacto real de la web</li><li>Mantener la revisión mensual y los respaldos</li></ul></div>
+      </div></section><section class="sec" id="proximos"><div class="sec-head"><span class="num">11</span><h2>Próximos pasos</h2></div><p class="lead">Plan sugerido para diciembre, enfocado en consolidar la nueva imagen y aprovechar las funciones ya conectadas.</p>
+      <div style="margin-top:1.2rem"><div class="steps"><div class="step"><div class="n"></div><div><b>Consolidar la nueva imagen</b><p>Mantener el uso del nuevo logo y favicon en toda comunicación del despacho, incluida la firma de correo.</p></div></div><div class="step"><div class="n"></div><div><b>Integrar al nuevo equipo</b><p>Que el nuevo integrante registre citas y tareas en el panel y las vea reflejadas en su calendario.</p></div></div><div class="step"><div class="n"></div><div><b>Poner en marcha los expedientes digitales</b><p>Migrar los asuntos principales al módulo de expedientes con documentos y seguimiento.</p></div></div><div class="step"><div class="n"></div><div><b>Mantener agenda y firmas al día</b><p>Revisar periódicamente los buzones, las firmas y la sincronización del calendario.</p></div></div><div class="step"><div class="n"></div><div><b>Mantenimiento y respaldo continuo</b><p>Continuar con la revisión de seguridad y los respaldos automáticos como parte del servicio.</p></div></div></div></div></section><section class="sec" id="cierre"><div class="sec-head"><span class="num">12</span><h2>Cierre y contacto</h2></div><p class="lead">El sistema de Veni Vidi Lex terminó noviembre estable, seguro y con una imagen renovada. El equipo quedó actualizado con el nuevo integrante y sus firmas al día, y el correo con Zoho opera con normalidad. Agradecemos la confianza del despacho y quedamos a su disposición para cualquier duda o ajuste.</p>
+      <div class="highlight" style="margin-top:1.4rem"><h3>Estamos para servirle</h3><p>Para dudas, nuevas solicitudes o soporte, contacte a GLA — GrowLink Agency. Con gusto le apoyamos.</p></div></section></main>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>GLA — GrowLink Agency</h3>
+        <p>Tecnología y soluciones digitales para negocios. Este reporte fue elaborado a partir del análisis real del funcionamiento del sistema durante el periodo indicado.</p>
+      </div>
+      <div class="block">
+        <b>Contacto</b>
+        <p>WhatsApp / Teléfono: +52 411 115 8128</p>
+        <p>Proyecto: Veni Vidi Lex</p>
+        <p>Sitio: vvljuridico.com</p>
+      </div>
+      <div class="block">
+        <b>Resumen del periodo</b>
+        <p>Noviembre 2026 · Reporte No. 03</p><p>Nueva imagen · equipo actualizado · sin interrupciones</p><p>Correo Zoho operando correctamente</p>
+      </div>
+    </div>
+    <div class="sig">
+      <span>GLA — GrowLink Agency · Reporte confidencial preparado para Veni Vidi Lex</span>
+      <span>Documento informativo · No incluye información de precios</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Volver arriba">↑</button>
+
+<script>
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var sc = h.scrollTop || document.body.scrollTop;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (sc / max) * 100 : 0) + '%';
+    document.getElementById('toTop').classList.toggle('show', sc > 420);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  document.getElementById('toTop').addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  var toc = document.getElementById('toc');
+  var tocBtn = document.getElementById('tocToggle');
+  tocBtn.addEventListener('click', function(){
+    var open = toc.classList.toggle('open');
+    tocBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  toc.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ toc.classList.remove('open'); tocBtn.setAttribute('aria-expanded','false'); }); });
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function setActive(id){ links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#'+id); }); }
+  if ('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); });
+    }, {rootMargin:'-25% 0px -65% 0px', threshold:0});
+    secs.forEach(function(s){ obs.observe(s); });
+  }
+  window.addEventListener('scroll', function(){
+    var best = null, bestTop = Infinity;
+    secs.forEach(function(s){ var t = s.getBoundingClientRect().top; if (t <= 140 && Math.abs(t-140) < bestTop){ bestTop = Math.abs(t-140); best = s; } });
+    if (best) setActive(best.id);
+  }, {passive:true});
+</script>
+</body>
+</html>

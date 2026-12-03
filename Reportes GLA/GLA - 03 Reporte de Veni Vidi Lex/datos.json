@@ -1,0 +1,202 @@
+{
+  "client": "Veni Vidi Lex",
+  "clientSub": "VVL Corporativo Jurídico",
+  "num": "03",
+  "period": "Noviembre 2026",
+  "initials": "VVL",
+  "tag": "Confidencial",
+  "kicker": "Reporte mensual de funcionamiento",
+  "h1": "Identidad renovada, equipo actualizado y <em>operación estable</em>",
+  "intro": "Resumen del funcionamiento, la seguridad y las actualizaciones de su sistema digital durante noviembre de 2026: nueva imagen, un integrante nuevo en el equipo y todo operando con normalidad.",
+  "contact": { "phone": "+52 411 115 8128", "site": "vvljuridico.com" },
+  "coverMeta": [
+    ["Cliente", "Veni Vidi Lex"],
+    ["Periodo", "Noviembre 2026"],
+    ["Reporte", "No. 03"],
+    ["Preparado por", "GLA — GrowLink Agency"]
+  ],
+  "resumen": {
+    "lead": "El sistema de Veni Vidi Lex cerró noviembre operando de forma estable y segura. Durante el mes se renovó la identidad visual del sitio y del panel (logo y favicon), se actualizó el equipo con el alta de un nuevo integrante y la baja de la cuenta anterior, y se actualizaron las firmas de correo de todo el equipo. No se registraron interrupciones y el correo con Zoho se mantiene activo y verificado.",
+    "kpis": [
+      { "icon": "shield", "value": "100%", "label": "Disponibilidad del mes" },
+      { "icon": "mail", "value": "6", "label": "Buzones de correo activos" },
+      { "icon": "users", "value": "6", "label": "Usuarios con acceso al panel" },
+      { "icon": "spark", "value": "Nueva", "label": "Imagen: logo y favicon en todo el sistema" }
+    ],
+    "highlight": {
+      "title": "En una frase",
+      "html": "Su página web y su panel funcionan de manera continua y segura, ahora con una <span class=\"accent\">imagen renovada</span>; el equipo quedó actualizado con un nuevo integrante y sus firmas al día, y el <span class=\"accent\">correo con Zoho</span> opera con normalidad."
+    },
+    "status": [
+      { "name": "Sitio web público", "desc": "Landing, servicios, equipo y agenda en línea", "state": "ok", "label": "Óptimo" },
+      { "name": "Panel del despacho", "desc": "Clientes, agenda, tareas, usuarios y documentos", "state": "ok", "label": "Óptimo" },
+      { "name": "Correo y agenda Zoho", "desc": "Buzones del equipo y sincronización de citas y tareas", "state": "ok", "label": "Óptimo" },
+      { "name": "Dominio y certificado de seguridad", "desc": "HTTPS activo, redirección forzada y renovación automática", "state": "ok", "label": "Óptimo" },
+      { "name": "Seguridad del sitio y del correo", "desc": "Cabeceras reforzadas y verificación de accesos", "state": "ok", "label": "Óptimo" },
+      { "name": "Equipo y accesos", "desc": "Nuevo integrante activo y cuenta anterior dada de baja", "state": "ok", "label": "Al día" }
+    ]
+  },
+  "ficha": {
+    "lead": "Datos generales del sistema que administramos para el despacho.",
+    "rows": [
+      ["Cliente", "Veni Vidi Lex — VVL Corporativo Jurídico"],
+      ["Proyecto", "Página web institucional + Panel de gestión del despacho"],
+      ["Dirección web", "vvljuridico.com · versión segura https y www"],
+      ["Correo del equipo", "Zoho Mail — buzones @vvljuridico.com"],
+      ["Agenda", "Zoho Calendar — sincronización de citas y tareas"],
+      ["Dominio y protección", "Gestión en Cloudflare (certificado de seguridad activo)"],
+      ["Infraestructura", "Cloudflare — red global, base de datos integrada y respaldos"],
+      ["Tecnología", "Sitio web moderno, adaptado a celular, tablet y computadora"],
+      ["Última actualización", "30 de noviembre de 2026"],
+      ["Estado general", "Activo y estable"]
+    ]
+  },
+  "estado": {
+    "lead": "Realizamos verificaciones de acceso, tiempos de respuesta y protección de los componentes principales. Todos respondieron correctamente.",
+    "rows": [
+      { "component": "Página principal", "result": "Responde correctamente", "time": "≈ 0.9 s", "state": "ok", "label": "Disponible" },
+      { "component": "Panel del despacho", "result": "Acceso protegido con usuario y contraseña", "time": "≈ 1.4 s", "state": "ok", "label": "Disponible" },
+      { "component": "Certificado de seguridad (HTTPS)", "result": "Vigente y renovación automática", "time": "—", "state": "ok", "label": "Válido" },
+      { "component": "Archivos internos", "result": "No accesibles públicamente", "time": "—", "state": "ok", "label": "Protegido" },
+      { "component": "Correo del equipo (Zoho)", "result": "Buzones activos y dominio verificado", "time": "—", "state": "ok", "label": "Operando" }
+    ],
+    "note": "Durante noviembre no se registraron interrupciones. El sitio y el panel respondieron de forma continua, y los cambios de imagen y de equipo se publicaron sin afectar la operación."
+  },
+  "actividad": {
+    "lead": "Esto es todo lo que se trabajó y quedó publicado durante noviembre, ordenado por semanas.",
+    "items": [
+      { "when": "Semanas 1 y 2 · 1 al 22 de noviembre", "title": "Operación estable", "html": "No se requirieron cambios programados. El sitio, el panel, el correo y la agenda se mantuvieron operando con normalidad durante estos días." },
+      { "when": "26 de noviembre", "title": "Nueva identidad visual: logo y favicon", "html": "Se actualizó el logotipo, el emblema y el favicon en todo el sistema: sitio público, panel de administración y pantalla de acceso. Se renovó la imagen del despacho conservando su carácter corporativo y profesional." },
+      { "when": "27 de noviembre", "title": "Equipo actualizado: alta de nuevo integrante", "html": "Se dio de alta al <b>Lic. Eduardo Rico Medina</b> con su buzón <b>eduardo.rico@vvljuridico.com</b> y su acceso al panel. En paralelo, se suspendió la cuenta de la <b>Lic. Cecilia Fabiola López Aguilera</b> y se eliminó su buzón de correo, tal como se solicitó." },
+      { "when": "27 de noviembre", "title": "Firmas de correo actualizadas", "html": "Se actualizaron las firmas de correo de todos los integrantes activos para reflejar la nueva imagen y los datos vigentes del despacho." },
+      { "when": "30 de noviembre", "title": "Cierre y verificación", "html": "Se verificó la correcta conexión del correo Zoho, la agenda y el funcionamiento general del sistema antes del cierre del periodo." }
+    ]
+  },
+  "web": {
+    "lead": "La página de su despacho se encuentra completa, activa, con su nueva imagen y adaptada a todo tipo de dispositivo.",
+    "cards": [
+      { "icon": "layers", "title": "Secciones activas", "items": ["Inicio y presentación del despacho", "Áreas de práctica", "Servicios (incluye Compliance)", "Equipo Legal", "Nuestra Historia (galería)", "Valores y casos", "Contacto con dos sedes en mapa", "Agenda de citas en línea"] },
+      { "icon": "phone", "title": "Experiencia del visitante", "items": ["Diseño adaptado a celular, tablet y computadora", "Botones de WhatsApp e Instagram siempre accesibles", "Reserva de cita sin necesidad de llamar", "Carga rápida de las secciones principales", "Aplicación instalable en el teléfono"] },
+      { "icon": "check", "title": "Resultado", "html": "El sitio se mantiene en línea y sin fallas. Este mes renovó su imagen con el nuevo logo y favicon, reforzando la presencia profesional del despacho frente a clientes nuevos." }
+    ],
+    "note": "Nota: la sección de Testimonios se encuentra desactivada temporalmente a solicitud del despacho; puede reactivarse cuando lo indiquen."
+  },
+  "panel": {
+    "lead": "Es la herramienta privada de trabajo del equipo, protegida con usuario y contraseña personal para cada abogado.",
+    "cards": [
+      { "icon": "list", "title": "Organización del trabajo", "items": ["Tablero principal con resumen", "Agenda de citas y diligencias", "Tareas del equipo y su cumplimiento", "Recordatorios ligados al calendario"] },
+      { "icon": "users", "title": "Clientes y servicios", "items": ["Fichas de clientes con búsqueda y filtros", "Asuntos pendientes por cliente", "Áreas de práctica y catálogo de servicios", "Exportación de información"] },
+      { "icon": "file", "title": "Documentos", "items": ["Generación de contratos en PDF", "Propuestas de servicios desde la ficha", "Plantilla de contrato editable"] },
+      { "icon": "lock", "title": "Control y seguridad", "items": ["Usuarios con roles (administrador y abogados)", "Alta de nuevo integrante y firmas al día", "Historial de toda la actividad", "Configuración personal de cada cuenta"] }
+    ],
+    "note": "Panel operando correctamente. El nuevo integrante ya cuenta con su acceso y su correo, y la cuenta anterior quedó dada de baja según lo solicitado."
+  },
+  "integraciones": {
+    "lead": "Se dejó funcionando el correo profesional del despacho con un buzón para cada abogado y la agenda conectada con el calendario. Este mes se actualizó el equipo y las firmas.",
+    "table": {
+      "head": ["Integrante", "Buzón de correo", "Estado"],
+      "rows": [
+        ["Lic. Jonathan Jafet Pallares Hernández", "jonathan.pallares@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Lic. Joel Cervantes Rodríguez", "joel.cervantes@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Lic. Priscila López Arce", "priscila.lopez@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Lic. Martha Beatriz Lizárraga Ruiz", "martha.lizarraga@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Lic. Eduardo Rico Medina", "eduardo.rico@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo · Nuevo</span>"]
+      ]
+    },
+    "cards": [
+      { "icon": "database", "title": "Capacidad", "html": "Cada buzón cuenta con espacio amplio para operar con holgura. El uso actual es bajo, por lo que hay lugar disponible." },
+      { "icon": "mail", "title": "Conexión con el sistema", "html": "El correo se conecta al panel con contraseña de aplicación o mediante acceso seguro de Zoho. Los datos de conexión se guardan cifrados." },
+      { "icon": "calendar", "title": "Agenda sincronizada", "html": "Las citas y tareas del sistema se envían automáticamente a Zoho Calendar, con recordatorios y borrado sincronizado al editar o cancelar." },
+      { "icon": "shield", "title": "Protección anti-suplantación", "html": "El dominio cuenta con las protecciones SPF, DKIM y DMARC, que evitan que terceros envíen correos haciéndose pasar por el despacho." }
+    ],
+    "note": "Correo activo y agenda sincronizada. El dominio mantiene SPF, DKIM y DMARC activos, y se verificó que todos los buzones operan con normalidad."
+  },
+  "seguridad": {
+    "lead": "El dominio vvljuridico.com está activo y protegido. Mantuvimos las cabeceras de seguridad y verificamos que la información interna no sea accesible.",
+    "cards": [
+      { "icon": "lock", "title": "Certificado de seguridad", "html": "HTTPS activo. El candado del sitio es válido, emitido por una autoridad reconocida y con renovación automática." },
+      { "icon": "shield", "title": "Conexión segura forzada", "html": "Toda visita se redirige automáticamente a la versión segura del sitio. Se mantiene HSTS activo, que obliga al navegador a conectarse siempre por HTTPS." },
+      { "icon": "globe", "title": "Protección del sitio", "html": "Se mantienen cabeceras de seguridad (tipo de contenido, marco, referencia y permisos) y se verificó que la información interna no es accesible públicamente." }
+    ],
+    "highlight": {
+      "title": "Seguridad verificada este periodo",
+      "html": "Confirmamos que siguen activos los refuerzos preventivos: conexión segura forzada, HSTS, cabeceras de seguridad y correo en modo estricto (DMARC). Con esto, el sitio y el correo se mantienen protegidos y en verde."
+    },
+    "checklist": [
+      "Certificado HTTPS válido con renovación automática",
+      "Redirección automática de HTTP a HTTPS (forzada)",
+      "HSTS activo (siempre conexión segura)",
+      "Cabeceras de seguridad del sitio activas",
+      "Correo protegido con SPF, DKIM y DMARC",
+      "Archivos internos no accesibles públicamente",
+      "Acceso al panel con usuario y contraseña por persona",
+      "Historial de actividad y control de roles",
+      "Respaldos automáticos semanales activos"
+    ]
+  },
+  "datos": {
+    "lead": "La información del despacho se mantiene íntegra y respaldada. El equipo quedó actualizado sin afectar los registros existentes.",
+    "bars": [
+      { "label": "Usuarios del sistema", "value": "6", "width": 50 },
+      { "label": "Buzones de correo", "value": "6", "width": 50 },
+      { "label": "Áreas de práctica", "value": "12", "width": 100 },
+      { "label": "Servicios en el catálogo", "value": "11", "width": 92 },
+      { "label": "Integrantes del equipo legal", "value": "5", "width": 42 }
+    ],
+    "card": {
+      "title": "Continuidad de la información",
+      "items": [
+        "Respaldo automático semanal programado y verificado.",
+        "Base de datos integrada en la infraestructura de Cloudflare.",
+        "Respaldo manual disponible cuando el despacho lo solicite.",
+        "Sin pérdida de información durante el periodo.",
+        "Altas y bajas de usuarios sin afectar los registros."
+      ],
+      "badge": { "state": "ok", "label": "Información íntegra y respaldada" }
+    }
+  },
+  "hallazgos": {
+    "lead": "Todas las áreas evaluadas quedaron en verde. El mes se centró en renovar la imagen y actualizar el equipo, sin incidentes.",
+    "rows": [
+      { "name": "Sitio, panel y agenda", "desc": "Sin hallazgos. Operación estable durante el mes.", "state": "ok", "label": "Verde" },
+      { "name": "Correo y calendario Zoho", "desc": "Buzones activos, dominio verificado y firmas al día.", "state": "ok", "label": "Verde" },
+      { "name": "Dominio y certificado", "desc": "HTTPS vigente, redirección forzada y renovación automática.", "state": "ok", "label": "Verde" },
+      { "name": "Seguridad del sitio y del correo", "desc": "Cabeceras activas y archivos internos bloqueados.", "state": "ok", "label": "Verde" },
+      { "name": "Equipo y accesos", "desc": "Nuevo integrante activo y cuenta anterior dada de baja.", "state": "ok", "label": "Verde" },
+      { "name": "Respaldos automáticos", "desc": "Programación semanal activa y verificada.", "state": "ok", "label": "Verde" }
+    ],
+    "strengths": [
+      "Nueva identidad visual coherente en todo el sistema",
+      "Equipo actualizado con un nuevo integrante y firmas al día",
+      "Correo y agenda Zoho operando correctamente",
+      "Sin interrupciones durante el mes",
+      "Seguridad del sitio y del correo en verde"
+    ],
+    "opportunities": [
+      "Aprovechar la agenda sincronizada con Zoho",
+      "Comenzar a usar el módulo de expedientes",
+      "Medir el impacto real de la web",
+      "Mantener la revisión mensual y los respaldos"
+    ]
+  },
+  "proximos": {
+    "lead": "Plan sugerido para diciembre, enfocado en consolidar la nueva imagen y aprovechar las funciones ya conectadas.",
+    "steps": [
+      { "title": "Consolidar la nueva imagen", "html": "Mantener el uso del nuevo logo y favicon en toda comunicación del despacho, incluida la firma de correo." },
+      { "title": "Integrar al nuevo equipo", "html": "Que el nuevo integrante registre citas y tareas en el panel y las vea reflejadas en su calendario." },
+      { "title": "Poner en marcha los expedientes digitales", "html": "Migrar los asuntos principales al módulo de expedientes con documentos y seguimiento." },
+      { "title": "Mantener agenda y firmas al día", "html": "Revisar periódicamente los buzones, las firmas y la sincronización del calendario." },
+      { "title": "Mantenimiento y respaldo continuo", "html": "Continuar con la revisión de seguridad y los respaldos automáticos como parte del servicio." }
+    ]
+  },
+  "cierre": {
+    "lead": "El sistema de Veni Vidi Lex terminó noviembre estable, seguro y con una imagen renovada. El equipo quedó actualizado con el nuevo integrante y sus firmas al día, y el correo con Zoho opera con normalidad. Agradecemos la confianza del despacho y quedamos a su disposición para cualquier duda o ajuste.",
+    "highlight": {
+      "title": "Estamos para servirle",
+      "html": "Para dudas, nuevas solicitudes o soporte, contacte a GLA — GrowLink Agency. Con gusto le apoyamos."
+    }
+  },
+  "footer": {
+    "summary": ["Noviembre 2026 · Reporte No. 03", "Nueva imagen · equipo actualizado · sin interrupciones", "Correo Zoho operando correctamente"]
+  }
+}
