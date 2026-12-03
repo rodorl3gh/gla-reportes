@@ -22,6 +22,10 @@
     "panel": "Panel del negocio",
     "integraciones": "Pagos e integraciones"
   },
+  "urgent": {
+    "title": "Urgente — requerido para el correcto funcionamiento",
+    "html": "<p>La cuenta de <strong>Mercado Pago no está vinculada</strong> y los <strong>datos de transferencia están vacíos</strong>.</p><p>Mientras no se complete, los cobros en línea <strong>no llegan a la cuenta del negocio</strong> y el <strong>apartado por transferencia no puede completarse</strong>. Es el punto que el cliente debe resolver para que los pagos operen.</p>"
+  },
   "description": "Reporte mensual de funcionamiento, estabilidad y seguridad del sistema de Anhelo Viajes correspondiente a noviembre de 2026.",
   "h1": "Un mes de <em>estabilidad y medición</em>",
   "intro": "Resumen del funcionamiento del sitio web, el cotizador y el panel de administración de Anhelo Viajes durante noviembre de 2026.",
@@ -193,18 +197,18 @@
       "rows": [
         ["WhatsApp", "Atención directa y confirmación de viajes", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
         ["Meta Pixel", "Medición de visitas y solicitudes (actualizado)", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
-        ["Transferencia bancaria", "Apartado con comprobante", "<span class=\"badge warn\"><span class=\"dot\"></span>Faltan datos</span>"],
-        ["Mercado Pago", "Cobro en línea y vinculación de la cuenta del negocio", "<span class=\"badge warn\"><span class=\"dot\"></span>Por vincular</span>"],
+        ["Transferencia bancaria", "Apartado con comprobante", "<span class=\"badge bad\"><span class=\"dot\"></span>Urgente</span>"],
+        ["Mercado Pago", "Cobro en línea y vinculación de la cuenta del negocio", "<span class=\"badge bad\"><span class=\"dot\"></span>Urgente</span>"],
         ["Cloudflare D1 y R2", "Base de datos y archivos del sistema", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"]
       ]
     },
     "cards": [
       { "title": "WhatsApp", "icon": "phone", "html": "El número del negocio queda visible en todo el sitio y recibe las solicitudes con el resumen del viaje." },
       { "title": "Meta Pixel", "icon": "pixel", "html": "Se actualizó el identificador en noviembre para seguir midiendo visitas, cotizaciones, apartados y pagos." },
-      { "title": "Mercado Pago", "icon": "wallet", "html": "La integración está lista para vincular la cuenta del negocio; al cierre del reporte la vinculación seguía pendiente." },
+      { "title": "Mercado Pago", "icon": "wallet", "html": "La integración está lista, pero la cuenta del negocio no está vinculada: los cobros en línea no llegan al negocio. Es <strong>urgente vincularla</strong>." },
       { "title": "Cloudflare", "icon": "database", "html": "La base de datos D1 y los archivos en R2 viven en la misma plataforma, con respaldo y disponibilidad de la nube." }
     ],
-    "note": "Recomendación: completar los datos de transferencia y vincular Mercado Pago para que los cobros en línea lleguen directamente a la cuenta de Anhelo Viajes."
+    "note": "Urgente: vincular Mercado Pago y completar los datos de transferencia (titular, banco y CLABE) para que los cobros lleguen directamente a Anhelo Viajes."
   },
   "seguridad": {
     "lead": "El sistema opera con conexión segura y el panel está protegido. Revisamos los accesos y la información interna.",
@@ -252,14 +256,14 @@
     }
   },
   "hallazgos": {
-    "lead": "La operación cerró en verde, con la medición actualizada y dos recomendaciones de pagos y seguridad para el siguiente periodo.",
+    "lead": "La operación técnica cerró en verde, pero hay un bloqueo urgente de pagos que impide operar cobros en línea y apartados por transferencia.",
     "rows": [
       { "name": "Sitio, cotizador y panel", "desc": "Sin hallazgos. Rutas activas y operación estable.", "state": "ok", "label": "Verde" },
       { "name": "Actualización de Meta Pixel", "desc": "Nuevo identificador activo y anterior retirado.", "state": "ok", "label": "Verde" },
       { "name": "Seguridad de acceso", "desc": "Panel protegido, archivos internos y API cerrados.", "state": "ok", "label": "Verde" },
       { "name": "Cabeceras de seguridad", "desc": "Falta configurar HSTS, CSP y X-Frame-Options en las respuestas.", "state": "warn", "label": "Recomendación" },
-      { "name": "Vinculación de Mercado Pago", "desc": "La integración está lista; la cuenta del negocio aún no se vincula.", "state": "warn", "label": "Pendiente" },
-      { "name": "Datos de transferencia", "desc": "La opción está activa, pero faltan titular, banco y CLABE.", "state": "warn", "label": "Pendiente" },
+      { "name": "Vinculación de Mercado Pago", "desc": "La integración está lista; la cuenta del negocio aún no se vincula. Impide cobros en línea.", "state": "bad", "label": "Urgente" },
+      { "name": "Datos de transferencia", "desc": "La opción está activa, pero faltan titular, banco y CLABE. Impide apartar por transferencia.", "state": "bad", "label": "Urgente" },
       { "name": "Respaldos automáticos", "desc": "La base D1 no tiene un respaldo programado visible.", "state": "info", "label": "Oportunidad" }
     ],
     "strengths": [
@@ -278,7 +282,7 @@
     ]
   },
   "proximos": {
-    "lead": "Plan sugerido para el siguiente periodo, enfocado en cobros, seguridad y crecimiento.",
+    "lead": "Plan para el siguiente periodo con prioridad urgente: habilitar los pagos y después reforzar seguridad y crecimiento.",
     "steps": [
       { "title": "Vincular Mercado Pago", "html": "Conectar la cuenta del negocio para que los cobros en línea lleguen directamente a Anhelo Viajes." },
       { "title": "Completar los datos de transferencia", "html": "Registrar titular, banco y CLABE para que el apartado por transferencia quede listo para usarse." },
