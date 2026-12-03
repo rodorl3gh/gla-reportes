@@ -1,0 +1,308 @@
+{
+  "client": "Anhelo Viajes",
+  "clientSub": "Renta de camionetas y transporte para grupos · Celaya, Guanajuato",
+  "initials": "AV",
+  "num": "03",
+  "period": "Noviembre 2026",
+  "logo": "../../assets/clientes/anhelo-emblem.png",
+  "logoHorizontal": "../../assets/clientes/anhelo-horizontal.png",
+  "glaLogo": "../../assets/brand/gla-logo.png",
+  "palette": {
+    "navy": "#022664",
+    "navy2": "#032763",
+    "navy3": "#011a45",
+    "gold": "#FCCC13",
+    "goldDark": "#a67c00",
+    "goldSoft": "rgba(252,204,19,.18)",
+    "blue": "#0393A9",
+    "soft": "#EAF1F9",
+    "bg": "#f4f7fb"
+  },
+  "sectionTitles": {
+    "panel": "Panel del negocio",
+    "integraciones": "Pagos e integraciones"
+  },
+  "description": "Reporte mensual de funcionamiento, estabilidad y seguridad del sistema de Anhelo Viajes correspondiente a noviembre de 2026.",
+  "h1": "Un mes de <em>estabilidad y medición</em>",
+  "intro": "Resumen del funcionamiento del sitio web, el cotizador y el panel de administración de Anhelo Viajes durante noviembre de 2026.",
+  "resumen": {
+    "lead": "Noviembre fue un mes de <strong>consolidación</strong>: el sistema se mantuvo estable y en línea, se actualizó la <strong>medición de Meta</strong> y se recibieron <strong>2 nuevas solicitudes</strong> de cotización, una de ellas para un grupo de <strong>44 pasajeros</strong>. No se registraron interrupciones.",
+    "kpis": [
+      { "value": "2", "label": "Solicitudes de cotización en el mes", "icon": "users" },
+      { "value": "8", "label": "Solicitudes acumuladas desde el lanzamiento", "icon": "route" },
+      { "value": "100%", "label": "Rutas principales verificadas", "icon": "check" },
+      { "value": "0", "label": "Incidencias registradas", "icon": "shield" }
+    ],
+    "highlight": {
+      "title": "En una frase",
+      "html": "El sistema opera de forma <span class=\"accent\">estable y segura</span>, con la medición de Meta al día y solicitudes que siguen llegando: en noviembre se atendió un viaje para 44 pasajeros y otro para una familia de 6."
+    },
+    "status": [
+      { "name": "Sitio web público", "desc": "Landing, catálogo, charters, pagos y preguntas frecuentes", "state": "ok", "label": "Óptimo" },
+      { "name": "Cotizador en línea", "desc": "5 pasos, tarifario y recargo por lugar de salida", "state": "ok", "label": "Óptimo" },
+      { "name": "Panel del negocio", "desc": "Prospectos, apartados, camionetas, charters y pagos", "state": "ok", "label": "Óptimo" },
+      { "name": "Base de datos y archivos", "desc": "Cloudflare D1 y almacenamiento R2", "state": "ok", "label": "Óptimo" },
+      { "name": "Medición de conversiones", "desc": "Meta Pixel actualizado a un nuevo identificador", "state": "ok", "label": "Actualizado" }
+    ]
+  },
+  "ficha": {
+    "lead": "Datos generales del sistema que administramos para Anhelo Viajes.",
+    "rows": [
+      ["Cliente", "Anhelo Viajes — Renta de camionetas y transporte para grupos"],
+      ["Proyecto", "Sitio web, cotizador en línea y panel de administración"],
+      ["Dirección web", "<code>anhelo-viajes.ondamx.workers.dev</code> · versión segura <code>https</code>"],
+      ["Cobertura", "Celaya, Guanajuato, con salidas a Querétaro, León, Irapuato, Salamanca y Guanajuato"],
+      ["Infraestructura", "Cloudflare Workers + base de datos D1 + almacenamiento R2"],
+      ["Tecnología", "Next.js 16 con OpenNext, adaptado a celular, tablet y computadora"],
+      ["Base de datos", "Cloudflare D1 con 11 conjuntos de datos del negocio"],
+      ["Archivos", "Cloudflare R2 (bucket anhelo-media)"],
+      ["Última actualización", "18 de noviembre de 2026"],
+      ["Estado general", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo y estable</span>"]
+    ]
+  },
+  "estado": {
+    "lead": "Verificamos el acceso a los componentes principales del sistema. Todos respondieron correctamente y en menos de un segundo.",
+    "rows": [
+      { "component": "Página principal", "result": "Responde correctamente", "time": "≈ 0.5 s", "state": "ok", "label": "Disponible" },
+      { "component": "Cotizador en línea", "result": "Responde correctamente", "time": "≈ 0.7 s", "state": "ok", "label": "Disponible" },
+      { "component": "Panel administrativo", "result": "Acceso protegido con usuario y contraseña", "time": "≈ 0.4 s", "state": "ok", "label": "Disponible" },
+      { "component": "API de apartados", "result": "Acceso rechazado sin sesión (protegida)", "time": "≈ 0.4 s", "state": "ok", "label": "Protegida" },
+      { "component": "Archivos internos (.env / .git)", "result": "No accesibles públicamente", "time": "≈ 0.3 s", "state": "ok", "label": "Protegidos" },
+      { "component": "API de tarifario", "result": "Responde correctamente", "time": "Menos de 0.2 s", "state": "ok", "label": "Disponible" }
+    ],
+    "note": "Verificación realizada al cierre de este reporte. Las rutas públicas respondieron correctamente y las rutas internas exigen autenticación."
+  },
+  "actividad": {
+    "lead": "Esto es lo que se trabajó y ocurrió durante noviembre, ordenado por fechas.",
+    "items": [
+      {
+        "when": "17 de noviembre",
+        "title": "Nueva medición de Meta",
+        "html": "Se actualizó el identificador de <strong>Meta Pixel</strong> y se retiró el anterior, para que la medición de visitas y solicitudes siga funcionando correctamente en el sitio."
+      },
+      {
+        "when": "18 de noviembre",
+        "title": "Actualización publicada",
+        "html": "Se publicó la versión con la nueva medición en <strong>Cloudflare</strong>. Fue la actualización del mes y quedó activa sin afectar el servicio."
+      },
+      {
+        "when": "18 de noviembre",
+        "title": "Solicitud para grupo grande",
+        "html": "El sistema registró una solicitud de cotización para <strong>44 pasajeros</strong>, con servicio de autobús y salida de Cortazar hacia <strong>Ixtapa</strong>."
+      },
+      {
+        "when": "26 de noviembre",
+        "title": "Solicitud para viaje familiar",
+        "html": "Llegó una segunda solicitud para <strong>6 pasajeros</strong>, con camioneta tipo Sienna y salida de Querétaro hacia <strong>Ixtapa</strong>."
+      },
+      {
+        "when": "Cierre del mes",
+        "title": "Operación estable",
+        "html": "El sitio, el cotizador y el panel cerraron noviembre <strong>sin interrupciones</strong>, con la base de datos guardando cada solicitud correctamente."
+      }
+    ]
+  },
+  "web": {
+    "lead": "La página de Anhelo Viajes se encuentra completa, activa y adaptada a todo tipo de dispositivo.",
+    "cards": [
+      {
+        "title": "Secciones activas",
+        "icon": "layers",
+        "items": [
+          "Inicio y presentación de la marca",
+          "Catálogo de camionetas (11, 18 y 20 pasajeros)",
+          "Página individual por unidad con galería",
+          "Cotizador en línea",
+          "Charters a Ixtapa y Puerto Vallarta",
+          "Garantías, extras y destinos",
+          "Formas de pago y reserva",
+          "Testimonios y preguntas frecuentes",
+          "Contacto y WhatsApp"
+        ]
+      },
+      {
+        "title": "Experiencia del visitante",
+        "icon": "phone",
+        "items": [
+          "Diseño adaptado a celular, tablet y computadora",
+          "Botón de WhatsApp siempre visible",
+          "Cotizador de 5 pasos con resumen de precio",
+          "Fechas desde el día actual y validación de datos",
+          "Apartado en línea con transferencia o Mercado Pago",
+          "Carga rápida desde la infraestructura en Cloudflare"
+        ]
+      },
+      {
+        "title": "Resultado",
+        "icon": "check",
+        "html": "El sitio se mantiene <strong>en línea y sin fallas</strong>, con la medición de Meta actualizada para seguir conociendo el recorrido de cada visitante."
+      }
+    ],
+    "note": "El catálogo público muestra 3 camionetas y 2 charters activos; el tarifario interno contiene 236 destinos para cotizar."
+  },
+  "panel": {
+    "lead": "Es la herramienta privada del equipo, protegida con usuario y contraseña.",
+    "cards": [
+      {
+        "title": "Dashboard",
+        "icon": "chart",
+        "items": [
+          "Resumen de prospectos",
+          "Nuevos, reservados y no cerrados",
+          "Tasa de cierre del periodo",
+          "Acceso rápido a cada módulo"
+        ]
+      },
+      {
+        "title": "Prospectos",
+        "icon": "users",
+        "items": [
+          "2 solicitudes nuevas en noviembre",
+          "8 solicitudes acumuladas desde el lanzamiento",
+          "Datos de contacto, origen, destino y pasajeros",
+          "Unidad recomendada y seguimiento"
+        ]
+      },
+      {
+        "title": "Apartados y pagos",
+        "icon": "wallet",
+        "items": [
+          "Registro de apartados con ID de viaje",
+          "Comprobantes de transferencia",
+          "Pagos con Mercado Pago",
+          "Consulta del estado de cada viaje"
+        ]
+      },
+      {
+        "title": "Catálogo y configuración",
+        "icon": "settings",
+        "items": [
+          "Alta y edición de camionetas con fotos",
+          "Charters y fechas de salida",
+          "Datos de transferencia",
+          "Número de WhatsApp y redes sociales"
+        ]
+      }
+    ],
+    "note": "El panel opera sobre la base de datos en Cloudflare, por lo que la información queda disponible desde cualquier dispositivo con acceso."
+  },
+  "integraciones": {
+    "lead": "El sistema conecta los canales que el negocio necesita para recibir solicitudes, cobrar y medir resultados.",
+    "table": {
+      "head": ["Integración", "Función", "Estado"],
+      "rows": [
+        ["WhatsApp", "Atención directa y confirmación de viajes", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Meta Pixel", "Medición de visitas y solicitudes (actualizado)", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Transferencia bancaria", "Apartado con comprobante", "<span class=\"badge warn\"><span class=\"dot\"></span>Faltan datos</span>"],
+        ["Mercado Pago", "Cobro en línea y vinculación de la cuenta del negocio", "<span class=\"badge warn\"><span class=\"dot\"></span>Por vincular</span>"],
+        ["Cloudflare D1 y R2", "Base de datos y archivos del sistema", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"]
+      ]
+    },
+    "cards": [
+      { "title": "WhatsApp", "icon": "phone", "html": "El número del negocio queda visible en todo el sitio y recibe las solicitudes con el resumen del viaje." },
+      { "title": "Meta Pixel", "icon": "pixel", "html": "Se actualizó el identificador en noviembre para seguir midiendo visitas, cotizaciones, apartados y pagos." },
+      { "title": "Mercado Pago", "icon": "wallet", "html": "La integración está lista para vincular la cuenta del negocio; al cierre del reporte la vinculación seguía pendiente." },
+      { "title": "Cloudflare", "icon": "database", "html": "La base de datos D1 y los archivos en R2 viven en la misma plataforma, con respaldo y disponibilidad de la nube." }
+    ],
+    "note": "Recomendación: completar los datos de transferencia y vincular Mercado Pago para que los cobros en línea lleguen directamente a la cuenta de Anhelo Viajes."
+  },
+  "seguridad": {
+    "lead": "El sistema opera con conexión segura y el panel está protegido. Revisamos los accesos y la información interna.",
+    "cards": [
+      { "title": "Certificado de seguridad", "icon": "lock", "html": "<strong>HTTPS activo.</strong> La conexión del sitio es segura y el certificado se renueva automáticamente." },
+      { "title": "Acceso al panel", "icon": "users", "html": "El panel solicita <strong>usuario y contraseña</strong>. Existen dos niveles: administrador y cliente." },
+      { "title": "Información interna", "icon": "file", "html": "Los archivos de configuración y la información interna <strong>no son accesibles públicamente</strong>." }
+    ],
+    "highlight": {
+      "title": "Operación en Cloudflare",
+      "html": "El sistema corre sobre Cloudflare, con certificado HTTPS, base de datos D1 y archivos en R2. La información del negocio se mantiene separada de la web pública y las rutas internas exigen autenticación."
+    },
+    "checklist": [
+      "Conexión segura HTTPS activa",
+      "Panel con usuario y contraseña",
+      "Roles de administrador y cliente",
+      "Archivos internos no accesibles",
+      "Rutas API internas protegidas",
+      "Base de datos en Cloudflare D1",
+      "Archivos en Cloudflare R2",
+      "Monitoreo de la aplicación activo"
+    ]
+  },
+  "datos": {
+    "lead": "Lo que ya vive dentro del sistema al cierre de noviembre.",
+    "bars": [
+      { "label": "Solicitudes acumuladas", "value": "8", "width": 60 },
+      { "label": "Solicitudes en noviembre", "value": "2", "width": 20 },
+      { "label": "Camionetas en catálogo", "value": "3", "width": 30 },
+      { "label": "Charters activos", "value": "2", "width": 20 },
+      { "label": "Destinos en tarifario", "value": "236", "width": 100 },
+      { "label": "Conjuntos de datos en D1", "value": "11", "width": 55 }
+    ],
+    "card": {
+      "title": "Actividad registrada",
+      "items": [
+        "8 solicitudes de cotización acumuladas desde el lanzamiento.",
+        "2 solicitudes nuevas durante noviembre.",
+        "3 camionetas con galería y página propia.",
+        "2 charters activos con salidas programadas.",
+        "236 destinos disponibles en el tarifario.",
+        "11 conjuntos de datos del negocio en Cloudflare D1."
+      ],
+      "badge": { "state": "info", "label": "8 prospectos · 11 conjuntos de datos" }
+    }
+  },
+  "hallazgos": {
+    "lead": "La operación cerró en verde, con la medición actualizada y dos recomendaciones de pagos y seguridad para el siguiente periodo.",
+    "rows": [
+      { "name": "Sitio, cotizador y panel", "desc": "Sin hallazgos. Rutas activas y operación estable.", "state": "ok", "label": "Verde" },
+      { "name": "Actualización de Meta Pixel", "desc": "Nuevo identificador activo y anterior retirado.", "state": "ok", "label": "Verde" },
+      { "name": "Seguridad de acceso", "desc": "Panel protegido, archivos internos y API cerrados.", "state": "ok", "label": "Verde" },
+      { "name": "Cabeceras de seguridad", "desc": "Falta configurar HSTS, CSP y X-Frame-Options en las respuestas.", "state": "warn", "label": "Recomendación" },
+      { "name": "Vinculación de Mercado Pago", "desc": "La integración está lista; la cuenta del negocio aún no se vincula.", "state": "warn", "label": "Pendiente" },
+      { "name": "Datos de transferencia", "desc": "La opción está activa, pero faltan titular, banco y CLABE.", "state": "warn", "label": "Pendiente" },
+      { "name": "Respaldos automáticos", "desc": "La base D1 no tiene un respaldo programado visible.", "state": "info", "label": "Oportunidad" }
+    ],
+    "strengths": [
+      "Cero incidencias durante noviembre",
+      "Medición de Meta actualizada y activa",
+      "Solicitud para un grupo de 44 pasajeros atendida",
+      "8 solicitudes acumuladas desde el lanzamiento",
+      "Rutas principales 100% disponibles"
+    ],
+    "opportunities": [
+      "Vincular la cuenta de Mercado Pago",
+      "Completar los datos de transferencia bancaria",
+      "Configurar cabeceras de seguridad (HSTS, CSP, X-Frame-Options)",
+      "Programar respaldos semanales de la base D1",
+      "Usar un dominio propio para reforzar la marca"
+    ]
+  },
+  "proximos": {
+    "lead": "Plan sugerido para el siguiente periodo, enfocado en cobros, seguridad y crecimiento.",
+    "steps": [
+      { "title": "Vincular Mercado Pago", "html": "Conectar la cuenta del negocio para que los cobros en línea lleguen directamente a Anhelo Viajes." },
+      { "title": "Completar los datos de transferencia", "html": "Registrar titular, banco y CLABE para que el apartado por transferencia quede listo para usarse." },
+      { "title": "Reforzar las cabeceras de seguridad", "html": "Activar HSTS, CSP, X-Frame-Options y demás protecciones en Cloudflare para endurecer las respuestas del sitio." },
+      { "title": "Programar respaldos de la base", "html": "Dejar un respaldo automático semanal de la base D1 y verificar la recuperación." },
+      { "title": "Aprovechar la nueva medición", "html": "Usar los datos de Meta Pixel para medir visitas, cotizaciones y apartados, y evaluar un dominio propio para la marca." }
+    ]
+  },
+  "cierre": {
+    "lead": "El sistema de Anhelo Viajes cerró noviembre <strong>estable, seguro y con la medición al día</strong>, recibiendo solicitudes de distintos tamaños de grupo. Agradecemos la confianza del equipo y quedamos a su disposición para cualquier duda o ajuste.",
+    "highlight": {
+      "title": "Estamos para servirle",
+      "html": "Para dudas, nuevas solicitudes o soporte, contacte a GLA — GrowLink Agency. Con gusto le apoyamos."
+    }
+  },
+  "footer": {
+    "summary": [
+      "Noviembre 2026 · Reporte No. 03",
+      "1 actualización · 2 solicitudes · 0 incidencias",
+      "Cloudflare · D1 · R2 · Meta Pixel"
+    ]
+  },
+  "contact": {
+    "phone": "+52 411 115 8128",
+    "site": "anhelo-viajes.ondamx.workers.dev"
+  }
+}
