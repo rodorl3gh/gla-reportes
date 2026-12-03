@@ -4,6 +4,7 @@
   "num": "03",
   "period": "Noviembre 2026",
   "initials": "VVL",
+  "logo": "../../assets/clientes/vvl-square.jpeg",
   "tag": "Confidencial",
   "kicker": "Reporte mensual de funcionamiento",
   "h1": "Identidad renovada, equipo actualizado y <em>operación estable</em>",
@@ -42,7 +43,7 @@
       ["Cliente", "Veni Vidi Lex — VVL Corporativo Jurídico"],
       ["Proyecto", "Página web institucional + Panel de gestión del despacho"],
       ["Dirección web", "vvljuridico.com · versión segura https y www"],
-      ["Correo del equipo", "Zoho Mail — buzones &#64;vvljuridico.com"],
+      ["Correo del equipo", "Zoho Mail — buzones @vvljuridico.com"],
       ["Agenda", "Zoho Calendar — sincronización de citas y tareas"],
       ["Dominio y protección", "Gestión en Cloudflare (certificado de seguridad activo)"],
       ["Infraestructura", "Cloudflare — red global, base de datos integrada y respaldos"],
@@ -67,7 +68,7 @@
     "items": [
       { "when": "Semanas 1 y 2 · 1 al 22 de noviembre", "title": "Operación estable", "html": "No se requirieron cambios programados. El sitio, el panel, el correo y la agenda se mantuvieron operando con normalidad durante estos días." },
       { "when": "26 de noviembre", "title": "Nueva identidad visual: logo y favicon", "html": "Se actualizó el logotipo, el emblema y el favicon en todo el sistema: sitio público, panel de administración y pantalla de acceso. Se renovó la imagen del despacho conservando su carácter corporativo y profesional." },
-      { "when": "27 de noviembre", "title": "Equipo actualizado: alta de nuevo integrante", "html": "Se dio de alta al <b>Lic. Eduardo Rico Medina</b> con su buzón <b>eduardo.rico&#64;vvljuridico.com</b> y su acceso al panel. En paralelo, se suspendió la cuenta de la <b>Lic. Cecilia Fabiola López Aguilera</b> y se eliminó su buzón de correo, tal como se solicitó." },
+      { "when": "27 de noviembre", "title": "Equipo actualizado: alta de nuevo integrante", "html": "Se dio de alta al <b>Lic. Eduardo Rico Medina</b> con su buzón <b>eduardo.rico@vvljuridico.com</b> y su acceso al panel. En paralelo, se suspendió la cuenta de la <b>Lic. Cecilia Fabiola López Aguilera</b> y se eliminó su buzón de correo, tal como se solicitó." },
       { "when": "27 de noviembre", "title": "Firmas de correo actualizadas", "html": "Se actualizaron las firmas de correo de todos los integrantes activos para reflejar la nueva imagen y los datos vigentes del despacho." },
       { "when": "30 de noviembre", "title": "Cierre y verificación", "html": "Se verificó la correcta conexión del correo Zoho, la agenda y el funcionamiento general del sistema antes del cierre del periodo." }
     ]
@@ -96,11 +97,11 @@
     "table": {
       "head": ["Integrante", "Buzón de correo", "Estado"],
       "rows": [
-        ["Lic. Jonathan Jafet Pallares Hernández", "jonathan.pallares&#64;vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
-        ["Lic. Joel Cervantes Rodríguez", "joel.cervantes&#64;vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
-        ["Lic. Priscila López Arce", "priscila.lopez&#64;vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
-        ["Lic. Martha Beatriz Lizárraga Ruiz", "martha.lizarraga&#64;vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
-        ["Lic. Eduardo Rico Medina", "eduardo.rico&#64;vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo · Nuevo</span>"]
+        ["Lic. Jonathan Jafet Pallares Hernández", "jonathan.pallares@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Lic. Joel Cervantes Rodríguez", "joel.cervantes@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Lic. Priscila López Arce", "priscila.lopez@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Lic. Martha Beatriz Lizárraga Ruiz", "martha.lizarraga@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo</span>"],
+        ["Lic. Eduardo Rico Medina", "eduardo.rico@vvljuridico.com", "<span class=\"badge ok\"><span class=\"dot\"></span>Activo · Nuevo</span>"]
       ]
     },
     "cards": [
