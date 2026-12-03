@@ -223,6 +223,31 @@
   .m-foot .m-go{color:#c4b5fd;font-weight:500}
   .manual-card:hover .m-go{color:#fff}
 
+  /* ---------- respaldos ---------- */
+  .bak-config{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px;padding:12px;background:rgba(13,15,20,.66);border:1px solid var(--line);border-radius:14px}
+  .bk-in{display:flex;align-items:center;gap:8px;flex:1;min-width:200px;background:#0a0c11;border:1px solid var(--line2);border-radius:10px;padding:0 12px;height:40px}
+  .bk-in svg{flex:none;stroke:var(--text3)}
+  .bk-in input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-family:Inter,sans-serif;font-size:13px}
+  .bk-in input::placeholder{color:var(--text3)}
+  .bak-btn{appearance:none;cursor:pointer;font-family:Inter,sans-serif;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(180deg,#7c3aed,#6d28d9);border:1px solid rgba(139,92,246,.5);border-radius:10px;padding:10px 14px;transition:filter .18s}
+  .bak-btn.ghost{background:transparent;color:var(--text2);border:1px solid var(--line)}
+  .bak-btn:hover{filter:brightness(1.1)}
+  .bak-status{font-size:11px;color:var(--text3);width:100%}
+  .bak-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+  .bak-card{--accent:#8b5cf6;--accent-soft:rgba(139,92,246,.14);background:linear-gradient(180deg,rgba(19,21,28,.78),rgba(11,13,18,.66));border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px}
+  .bak-top{display:flex;align-items:center;gap:12px}
+  .bak-top .avatar{width:42px;height:42px;border-radius:12px}
+  .bak-name{font-family:"Space Grotesk",sans-serif;font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .bak-name small{display:block;font-family:Inter,sans-serif;font-size:10px;font-weight:400;color:var(--text3);margin-top:2px;letter-spacing:.02em}
+  .bak-rows{display:flex;flex-direction:column;gap:7px}
+  .bak-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.018);border:1px solid var(--line2);border-radius:10px;padding:9px 11px}
+  .bak-date{flex:1;min-width:0;font-size:12px;color:var(--text)}
+  .bak-date small{display:block;font-size:10px;color:var(--text3);font-family:"JetBrains Mono",monospace;margin-top:1px}
+  .bak-dl{flex:none;appearance:none;cursor:pointer;font-size:11px;font-weight:600;color:#c4b5fd;background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;transition:all .18s}
+  .bak-dl:hover{color:#fff;background:var(--accent)}
+  .bak-dl:disabled{opacity:.6;cursor:default}
+  .bak-empty{border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:11.5px;color:var(--text3);text-align:center}
+
   /* ---------- empty / no results ---------- */
   .empty{
     grid-column:1/-1;text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:var(--radius);
@@ -291,6 +316,9 @@
           <button class="tab" role="tab" aria-selected="false" data-tab="manuales" id="tab-manuales" aria-controls="panel-manuales">
             Manuales de usuario <span class="cnt" id="tab-count-manuals">0</span>
           </button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="respaldos" id="tab-respaldos" aria-controls="panel-respaldos">
+            Respaldos <span class="cnt" id="tab-count-respaldos">—</span>
+          </button>
         </div>
         <label class="search" for="search-input">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -318,6 +346,26 @@
           <span class="count" id="manuals-count"></span>
         </div>
         <div class="manual-grid" id="manuals-grid"></div>
+      </section>
+
+      <section class="panel" id="panel-respaldos" role="tabpanel" aria-labelledby="tab-respaldos" hidden>
+        <div class="section-head">
+          <h2>Copias de seguridad</h2>
+          <span class="rule"></span>
+          <span class="count" id="backups-count"></span>
+        </div>
+
+        <div class="bak-config">
+          <label class="bk-in" for="bak-token">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <input id="bak-token" type="password" placeholder="Clave de respaldos" autocomplete="off" aria-label="Clave de respaldos" />
+          </label>
+          <button class="bak-btn" id="bak-save" type="button">Guardar y cargar</button>
+          <button class="bak-btn ghost" id="bak-refresh" type="button">Actualizar</button>
+          <span class="bak-status" id="bak-status">Ingresa la clave para ver los respaldos.</span>
+        </div>
+
+        <div class="bak-grid" id="bak-grid"></div>
       </section>
     </main>
 
@@ -487,6 +535,10 @@
   ];
 
   var state = { tab: "reportes", client: "all", q: "" };
+  var BACKUP_API = "https://respaldos.growlinkmx.com";
+  var BACKUP_TOKEN_KEY = "gla_backup_token";
+  var backupState = { loaded: false, manifest: null, loading: false };
+  var BACKUP_NAMES = { anhelo: "Anhelo Viajes", georgio: "Georgio" };
 
   function esc(v){
     return String(v == null ? "" : v)
@@ -619,6 +671,112 @@
     grid.innerHTML = rows.map(function(r){ return renderManualCard(r.c, r.m); }).join("");
   }
 
+  /* ---------- respaldos (copias de seguridad) ---------- */
+  function getBackupToken(){ try { return localStorage.getItem(BACKUP_TOKEN_KEY) || ""; } catch(e){ return ""; } }
+  function setBackupToken(t){ try { if(t) localStorage.setItem(BACKUP_TOKEN_KEY, t); else localStorage.removeItem(BACKUP_TOKEN_KEY); } catch(e){} }
+  function fmtBytes(n){ n = Number(n) || 0; if(n < 1024) return n + " B"; if(n < 1048576) return (n/1024).toFixed(1) + " KB"; return (n/1048576).toFixed(1) + " MB"; }
+  function fmtDate(iso){ var d = new Date(String(iso||"") + "T00:00:00"); if(isNaN(d.getTime())) return iso || "—"; return d.toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" }); }
+  function backupClientName(key){ if(BACKUP_NAMES[key]) return BACKUP_NAMES[key]; var c = CLIENTS.find(function(x){ return x.id === key; }); return c ? c.name : (key.charAt(0).toUpperCase() + key.slice(1)); }
+  function backupClientMeta(key){ return CLIENTS.find(function(x){ return x.id === key; }) || null; }
+
+  async function loadBackups(force){
+    var token = getBackupToken();
+    var status = document.getElementById("bak-status");
+    if(!token){ renderBackups(null); if(status) status.textContent = "Ingresa la clave para ver los respaldos."; return; }
+    if(backupState.loading) return;
+    if(backupState.loaded && !force){ renderBackups(backupState.manifest); return; }
+    backupState.loading = true;
+    if(status) status.textContent = "Cargando respaldos…";
+    try{
+      var res = await fetch(BACKUP_API + "/manifest.json", { headers: { "x-backup-token": token } });
+      if(res.status === 401){
+        backupState.loaded = false; backupState.manifest = null; renderBackups(null);
+        if(status) status.textContent = "Clave incorrecta. Vuelve a intentarlo.";
+        backupState.loading = false; return;
+      }
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      var man = await res.json();
+      backupState.manifest = man; backupState.loaded = true;
+      renderBackups(man);
+      if(status) status.textContent = man.updatedAt ? ("Actualizado: " + new Date(man.updatedAt).toLocaleString("es-MX")) : "Sin respaldos todavía.";
+    }catch(e){
+      renderBackups(null);
+      if(status) status.textContent = "No se pudo cargar. Revisa la conexión o la clave.";
+    }
+    backupState.loading = false;
+  }
+
+  function renderBackups(man){
+    var grid = document.getElementById("bak-grid");
+    var countEl = document.getElementById("backups-count");
+    var tabCnt = document.getElementById("tab-count-respaldos");
+    if(!grid) return;
+    var q = state.q.trim().toLowerCase();
+    if(!man || !man.clients){
+      grid.innerHTML = '<div class="empty"><b>Sin respaldos</b>Ingresa la clave para consultar las copias de seguridad.</div>';
+      if(countEl) countEl.textContent = "";
+      if(tabCnt) tabCnt.textContent = "—";
+      return;
+    }
+    var keys = Object.keys(man.clients).filter(function(k){
+      if(!q) return true;
+      return backupClientName(k).toLowerCase().indexOf(q) !== -1 || k.toLowerCase().indexOf(q) !== -1;
+    }).sort(function(a, b){ return backupClientName(a).localeCompare(backupClientName(b), "es"); });
+    var total = 0;
+    keys.forEach(function(k){ total += (man.clients[k] || []).length; });
+    if(countEl) countEl.textContent = total + (total === 1 ? " respaldo" : " respaldos");
+    if(tabCnt) tabCnt.textContent = total;
+    if(!keys.length){
+      grid.innerHTML = '<div class="empty"><b>Sin resultados</b>No hay respaldos con ese criterio.</div>';
+      return;
+    }
+    grid.innerHTML = keys.map(function(k){
+      var meta = backupClientMeta(k);
+      var accent = meta ? meta.accent : "#8b5cf6";
+      var soft = meta ? meta.soft : "rgba(139,92,246,.14)";
+      var logo = meta ? meta.logo : null;
+      var list = (man.clients[k] || []).slice().sort(function(a, b){ return String(b.date).localeCompare(String(a.date)); });
+      var rows = list.length ? list.map(function(e){
+        return '<div class="bak-row">' +
+          '<span class="bak-date">' + esc(fmtDate(e.date)) + '<small>' + esc(fmtBytes(e.bytes)) + '</small></span>' +
+          '<button class="bak-dl" type="button" data-file="' + esc(e.file) + '">Descargar</button>' +
+        '</div>';
+      }).join("") : '<div class="bak-empty">Sin respaldos aún.</div>';
+      var avatar = logo
+        ? '<div class="avatar"><img src="' + esc(logo) + '" alt="" loading="lazy" /></div>'
+        : '<div class="avatar" style="color:#0b0d12;font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:18px">' + esc(backupClientName(k).charAt(0)) + '</div>';
+      return '<article class="bak-card" style="--accent:' + accent + ';--accent-soft:' + soft + '">' +
+        '<div class="bak-top">' + avatar +
+          '<div class="bak-name">' + esc(backupClientName(k)) + '<small>' + list.length + (list.length === 1 ? ' respaldo' : ' respaldos') + ' · ' + esc(k) + '</small></div>' +
+        '</div>' +
+        '<div class="bak-rows">' + rows + '</div>' +
+      '</article>';
+    }).join("");
+    Array.prototype.forEach.call(grid.querySelectorAll(".bak-dl"), function(btn){
+      btn.addEventListener("click", function(){ downloadBackup(btn.getAttribute("data-file"), btn); });
+    });
+  }
+
+  async function downloadBackup(file, btn){
+    var token = getBackupToken();
+    if(!token || !file) return;
+    var old = btn ? btn.textContent : "";
+    if(btn){ btn.textContent = "…"; btn.disabled = true; }
+    try{
+      var res = await fetch(BACKUP_API + "/download?path=" + encodeURIComponent(file), { headers: { "x-backup-token": token } });
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      var blob = await res.blob();
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = file.split("/").pop();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    }catch(e){
+      alert("No se pudo descargar el respaldo.");
+    }
+    if(btn){ btn.textContent = old || "Descargar"; btn.disabled = false; }
+  }
+
   function renderKPIs(){
     document.getElementById("kpi-clients").textContent = CLIENTS.length;
     document.getElementById("kpi-reports").textContent = totalReports();
@@ -639,6 +797,11 @@
     });
     document.getElementById("panel-reportes").hidden = tab !== "reportes";
     document.getElementById("panel-manuales").hidden = tab !== "manuales";
+    var panelBak = document.getElementById("panel-respaldos");
+    if(panelBak) panelBak.hidden = tab !== "respaldos";
+    if(tab === "respaldos"){
+      if(getBackupToken()){ loadBackups(false); } else { renderBackups(null); }
+    }
     if(updateHash){
       try { history.replaceState(null, "", "#" + tab); } catch(e){}
     }
@@ -646,18 +809,37 @@
 
   document.getElementById("search-input").addEventListener("input", function(e){
     state.q = e.target.value;
-    if(state.tab === "reportes") renderReports(); else renderManuals();
+    if(state.tab === "reportes") renderReports();
+    else if(state.tab === "manuales") renderManuals();
+    else renderBackups(backupState.loaded ? backupState.manifest : null);
   });
 
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
     t.addEventListener("click", function(){
       setTab(t.getAttribute("data-tab"), true);
-      if(state.tab === "reportes") renderReports(); else renderManuals();
+      if(state.tab === "reportes") renderReports();
+      else if(state.tab === "manuales") renderManuals();
+      else renderBackups(backupState.loaded ? backupState.manifest : null);
     });
+  });
+
+  document.getElementById("bak-save").addEventListener("click", function(){
+    var inp = document.getElementById("bak-token");
+    var v = inp ? inp.value.trim() : "";
+    if(!v) return;
+    setBackupToken(v);
+    if(inp) inp.value = "";
+    backupState.loaded = false; backupState.manifest = null;
+    loadBackups(true);
+  });
+  document.getElementById("bak-refresh").addEventListener("click", function(){
+    backupState.loaded = false; backupState.manifest = null;
+    loadBackups(true);
   });
 
   window.addEventListener("hashchange", function(){
     if(location.hash === "#manuales") setTab("manuales", false);
+    else if(location.hash === "#respaldos") setTab("respaldos", false);
     else if(location.hash === "#reportes") setTab("reportes", false);
   });
 
@@ -665,7 +847,7 @@
   renderChips();
   renderReports();
   renderManuals();
-  setTab(location.hash === "#manuales" ? "manuales" : "reportes", false);
+  setTab(location.hash === "#manuales" ? "manuales" : (location.hash === "#respaldos" ? "respaldos" : "reportes"), false);
 </script>
 </body>
 </html>
